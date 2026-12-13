@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeadPulse: live conversion intelligence</title>
+<meta name="claude:search" content="LeadPulse is a live marketing conversion dashboard. It simulates 5,000 website visitors across six channels, shows an animated funnel, a Sankey flow of leads to customers, explainable lead scores, a rule-based marketing copilot chat and a budget reallocation simulator. Dark glass look. Similar to a lead generation or marketing analytics dashboard.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100d2e;--bg2:#1d1650;--tx:#f1efff;--mut:#a39fd0;--ln:rgba(255,255,255,.14);--gl:rgba(255,255,255,.06);--ok:#3ddc97;--bad:#ff6b8b;--warn:#ffc857;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f2ff;--bg2:#e2dcff;--tx:#1a1640;--mut:#5d5a8a;--ln:rgba(40,30,120,.18);--gl:rgba(255,255,255,.65);--ok:#0f9d63;--bad:#d42d57;--warn:#b57a00}}
+:root[data-theme="light"]{--bg:#f4f2ff;--bg2:#e2dcff;--tx:#1a1640;--mut:#5d5a8a;--ln:rgba(40,30,120,.18);--gl:rgba(255,255,255,.65);--ok:#0f9d63;--bad:#d42d57;--warn:#b57a00}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(900px 500px at 85% -10%,var(--bg2),transparent),radial-gradient(700px 400px at -10% 40%,var(--bg2),transparent);color:var(--tx);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;min-height:100vh}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:0;font-weight:800;letter-spacing:-.03em}
+h2{font-size:22px;margin:0 0 4px;font-weight:600}
+p.s{color:var(--mut);margin:4px 0 14px;font-size:14px;max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:var(--tx);background:var(--gl);border:1px solid var(--ln);padding:8px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
+button:hover{border-color:var(--tx)}button:focus-visible,input:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+button.p{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:600}
+.ticker{font-size:clamp(20px,3.4vw,34px);font-weight:600;margin:26px 0 6px;letter-spacing:-.02em}
+.ticker b{font-weight:800;font-variant-numeric:tabular-nums}.ticker i{font-style:normal;color:var(--mut);padding:0 .35em}
+.kp{display:flex;gap:26px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-bottom:10px}.kp b{color:var(--tx);font-size:18px}
+section{border-top:1px solid var(--ln);padding:26px 0 8px;margin-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--tx);font-size:12px;font-family:inherit}
+.fr{display:grid;grid-template-columns:92px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:26px;border-radius:6px;background:linear-gradient(90deg,#8b6cff,#22d3ee);transition:width .5s;min-width:3px}
+.pill{font-size:12px;color:var(--bad)}.leak{outline:2px dashed var(--bad);outline-offset:3px;border-radius:8px}
+.row{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px;border:0;background:none;width:100%;text-align:left;color:var(--tx)}
+.row:hover{background:var(--gl)}.dot{width:10px;height:10px;border-radius:50%;flex:none}
+#why{background:var(--gl);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px;min-height:90px}
+#why li{margin:2px 0;list-style:none}#why ul{margin:6px 0 0;padding:0}
+.chat{background:var(--gl);border:1px solid var(--ln);border-radius:14px;padding:12px;height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.m{max-width:88%;padding:8px 12px;border-radius:14px}.u{align-self:flex-end;background:var(--tx);color:var(--bg)}.a{background:var(--gl);border:1px solid var(--ln)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button{font-size:13px;padding:5px 11px}
+.in{display:flex;gap:8px}.in input{flex:1;font:inherit;padding:9px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--gl);color:var(--tx)}
+.sl{margin:10px 0;font-size:14px}.sl div{display:flex;justify-content:space-between}.sl input{width:100%;accent-color:#8b6cff}
+.res{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px}.res b{font-size:24px;display:block;font-variant-numeric:tabular-nums}.res span{color:var(--mut);font-size:13px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head><body><main>
+<div class="top"><div><h1>LeadPulse</h1><p class="s">Watch 5,000 visitors turn into leads and customers, see why each lead scored the way it did, and decide where the next rupee should go.</p></div>
+<div class="ctl"><button class="p" id="pl">Pause</button><button id="inst">Run all 5,000</button><button id="rs">Restart</button></div></div>
+<div class="ticker" id="tk"></div><div class="kp" id="kp"></div>
+
+<section><h2>Where every lead ends up</h2><p class="s">Each ribbon is a channel’s leads. Follow it to see how far they got. Thick grey means leads that never moved.</p><svg id="sk" viewBox="0 0 900 330" role="img" aria-label="Sankey chart of leads by channel and funnel stage"></svg></section>
+
+<section class="two"><div><h2>The funnel and its biggest leak</h2><p class="s">The dashed outline marks the weakest step after a visitor becomes a lead.</p><div id="fn"></div></div>
+<div><h2>Leads arriving now</h2><p class="s">Select a lead to see how its score was built, point by point.</p><div id="fd"></div><div id="why">Select a lead to see its score breakdown.</div></div></section>
+
+<section class="two"><div><h2>Marketing copilot</h2><p class="s">Ask in plain words. Answers come from the live numbers above, with the figures shown.</p>
+<div class="chat" id="ch" aria-live="polite"></div><div class="chips" id="cp"></div>
+<div class="in"><input id="qi" placeholder="Which campaign should I pause?" aria-label="Ask the copilot"><button class="p" id="qs">Ask</button></div></div>
+<div><h2>Budget reallocation</h2><p class="s">Move money between channels. Predictions use each channel’s observed customers per visitor, with diminishing returns.</p><div id="bs"></div>
+<div class="ctl"><button id="opt">Auto-optimize (same total)</button><button id="brs">Reset budget</button></div><div class="res" id="br"></div></div></section>
+</main>
+<script>
+const CH={'Google Ads':{s:.25,l:.09,q:.6,cpv:38,col:'#5aa9ff',c:{'Search-Brand':1.2,'Search-Generic':.8}},
+'LinkedIn Ads':{s:.12,l:.06,q:.8,cpv:95,col:'#a78bfa',c:{'ABM-Enterprise':1.3,'Thought-Leadership':.7}},
+'Organic SEO':{s:.22,l:.07,q:.65,cpv:8,col:'#3ddc97',c:{'Blog-Guides':1.1,'Pricing-Page':.9}},
+'Email':{s:.1,l:.15,q:.75,cpv:5,col:'#ffc857',c:{'Newsletter':.9,'Webinar-Invite':1.1}},
+'Instagram':{s:.18,l:.02,q:.25,cpv:22,col:'#ff6bb3',c:{'Reels-Giveaway':.6,'Influencer':1.4}},
+'Facebook Ads':{s:.13,l:.025,q:.3,cpv:18,col:'#ff8a5b',c:{'Retarget-Cart':1.5,'Broad-Awareness':.5}}};
+const K=Object.keys(CH),IND=['SaaS','Finance','Healthcare','E-commerce','Education','Retail','Manufacturing'],TI=['SaaS','Finance','Healthcare','E-commerce'];
+const BP={'<1k':2,'1k-5k':10,'5k-20k':18,'20k+':25},IP={browsing:2,researching:10,evaluating:19,ready_to_buy:25},CP={'LinkedIn Ads':14,'Email':12,'Organic SEO':11,'Google Ads':10,'Facebook Ads':4,'Instagram':3};
+const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toLocaleString('en-IN'),ST=['lead','engaged','opportunity','customer'];
+let seed,S,play=true;
+const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd()),clip=x=>Math.max(0,Math.min(1,x)),tier=(q,a)=>a[Math.min(a.length-1,Math.floor(clip(q)*a.length))];
+function reset(){seed=42;S={n:0,lt:0,sc:0,ch:{},camp:{},leads:[]};K.forEach(k=>{S.ch[k]={v:0,l:0,c:0,sc:0,st:{lead:0,engaged:0,opportunity:0,customer:0}};for(const m in CH[k].c)S.camp[k+'|'+m]={ch:k,name:m,v:0,l:0,c:0}})}
+function score(L){const w=[];let t=0;const a=(p,y)=>{t+=p;w.push('+'+p+' '+y)};
+a(BP[L.budget],'budget '+L.budget);a(IP[L.intent],'buying intent: '+L.intent.replace('_',' '));a(Math.min(L.pages,10),L.pages+' pages viewed (max 10)');a(L.em*2,L.em+' emails opened (2 each)');a(CP[L.ch],'source: '+L.ch);a(TI.includes(L.industry)?8:3,'industry: '+L.industry);if(L.req)a(7,'clear requirement stated');
+const g=t>=75?'Hot':t>=50?'Warm':'Cold';return{s:t,g,w,act:g==='Hot'?'Sales call within 24 hours':g==='Warm'?(L.em>=2?'Send case study and demo invite':'Re-engage with a new subject line'):'Low-touch newsletter, re-score in 30 days'}}
+function visit(){let r=rnd(),a=0,k=K[K.length-1];for(const n of K){a+=CH[n].s;if(r<a){k=n;break}}
+const c=CH[k],cn=Object.keys(c.c),cm=cn[Math.floor(rnd()*cn.length)],m=c.c[cm],pages=1+Math.floor(-Math.log(1-rnd())*3);
+S.n++;S.ch[k].v++;const cp=S.camp[k+'|'+cm];cp.v++;if(rnd()>=c.l*m*(.6+.1*Math.min(pages,8)))return;
+const q=clip(c.q*(.9+.2*m/1.5)+.15*gauss()),L={id:S.n,ch:k,camp:cm,pages,budget:tier(q+.1*gauss(),['<1k','1k-5k','5k-20k','20k+']),intent:tier(q+.1*gauss(),['browsing','researching','evaluating','ready_to_buy']),industry:IND[Math.floor(rnd()*7)],req:rnd()<.8,em:0};
+for(let i=0;i<5;i++)if(rnd()<.2+.5*q)L.em++;
+let st='lead';if(rnd()<.25+.6*q){st='engaged';if(rnd()<.2+.6*q){st='opportunity';if(rnd()<.3+.5*q)st='customer'}}
+Object.assign(L,{st},score(L));S.lt++;S.sc+=L.s;const o=S.ch[k];o.l++;o.sc+=L.s;o.st[st]++;cp.l++;if(st==='customer'){o.c++;cp.c++}S.leads.push(L)}
+function cum(){const t={lead:0,engaged:0,opportunity:0,customer:0};K.forEach(k=>ST.forEach((s,i)=>{for(let j=0;j<=i;j++)t[ST[j]]+=S.ch[k].st[s]}));return t}
+// funnel
+const FL=['Visitors','Leads','Engaged','Opportunities','Customers'];
+$('#fn').innerHTML=FL.map((l,i)=>`<div class="fr" id="f${i}"><span>${l}</span><div><div class="bar" style="width:${100-i*17}%"></div></div><span><b></b><br><span class="pill"></span></span></div>`).join('');
+function funnel(){const c=cum(),v=[S.n,c.lead,c.engaged,c.opportunity,c.customer];let worst=-1,wd=0;
+for(let i=1;i<5;i++){const d=v[i-1]?1-v[i]/v[i-1]:0;if(i>1&&d>wd){wd=d;worst=i}}
+v.forEach((n,i)=>{const e=$('#f'+i);e.querySelector('b').textContent=fmt(n);e.querySelector('.pill').textContent=i&&v[i-1]?'-'+(100-100*n/v[i-1]).toFixed(0)+'%':'';e.classList.toggle('leak',i===worst&&S.n>300)});return{v,worst,wd}}
+// sankey
+function sankey(){const W=900,H=330,g=9,T=S.lt||1,sc=(H-g*6)/T,OC={lead:'#8b87b5',engaged:'#22d3ee',opportunity:'#ffc857',customer:'#3ddc97'},OL={lead:'Stalled as lead',engaged:'Engaged, then dropped',opportunity:'Opportunity lost',customer:'Customer'};
+let y=g,o='',lo={},ro={},ty=g;const ot={};ST.forEach(s=>ot[s]=K.reduce((a,k)=>a+S.ch[k].st[s],0));
+K.forEach(k=>{const h=Math.max(S.ch[k].l*sc,2);lo[k]={y,off:0};o+=`<rect x="170" y="${y}" width="10" height="${h}" fill="${CH[k].col}"/><text x="164" y="${y+h/2+4}" text-anchor="end">${k} (${S.ch[k].l})</text>`;y+=h+g});
+ST.forEach(s=>{const h=Math.max(ot[s]*sc,2);ro[s]={y:ty,off:0};o+=`<rect x="720" y="${ty}" width="10" height="${h}" fill="${OC[s]}"/><text x="738" y="${ty+Math.max(h/2,6)+4}">${OL[s]} (${ot[s]})</text>`;ty+=h+g});
+let L='';K.forEach(k=>ST.forEach(s=>{const n=S.ch[k].st[s];if(!n)return;const th=Math.max(n*sc,1.2),a=lo[k],b=ro[s],y0=a.y+a.off+th/2,y1=b.y+b.off+th/2;a.off+=th;b.off+=th;
+L+=`<path d="M180 ${y0} C450 ${y0} 450 ${y1} 720 ${y1}" fill="none" stroke="${s==='lead'?'#8b87b5':CH[k].col}" stroke-opacity="${s==='lead'?.28:.6}" stroke-width="${th}"><title>${k}: ${n} leads, ${OL[s]}</title></path>`}));
+$('#sk').innerHTML=L+o}
+// feed + why
+function feed(){const gc={Hot:'#ff6b8b',Warm:'#ffc857',Cold:'#8b87b5'};$('#fd').innerHTML=S.leads.slice(-6).reverse().map(l=>`<button class="row" data-id="${l.id}"><span class="dot" style="background:${gc[l.g]}"></span><span>Lead #${l.id} from ${l.ch}</span><span style="margin-left:auto"><b>${l.s}</b> ${l.g}</span></button>`).join('')||'<p class="s">Waiting for the first lead.</p>'}
+$('#fd').onclick=e=>{const b=e.target.closest('.row');if(!b)return;const l=S.leads.find(x=>x.id==b.dataset.id);if(l)$('#why').innerHTML=`<b>Lead #${l.id}: score ${l.s}, ${l.g}</b> (${l.camp})<ul>${l.w.map(x=>'<li>'+x+'</li>').join('')}</ul><p style="margin:8px 0 0"><b>Next action:</b> ${l.act}</p>`};
+// kpis
+function kpi(){const c=cum();$('#tk').innerHTML=`<b>${fmt(S.n)}</b> visitors<i>→</i><b>${fmt(c.lead)}</b> leads<i>→</i><b>${fmt(c.customer)}</b> customers`;
+$('#kp').innerHTML=`<span>Visitor to lead <b>${S.n?(100*c.lead/S.n).toFixed(1):0}%</b></span><span>Lead to customer <b>${c.lead?(100*c.customer/c.lead).toFixed(1):0}%</b></span><span>Average lead score <b>${S.lt?Math.round(S.sc/S.lt):0}</b></span>`}
+// budget
+const sid=k=>k.replace(/\W/g,''),BB={},VB={};K.forEach(k=>{VB[k]=5000*CH[k].s;BB[k]=Math.round(VB[k]*CH[k].cpv)});let B={...BB};
+const rate=k=>S.ch[k].v>=30?S.ch[k].c/S.ch[k].v:0,pred=(k,b)=>rate(k)*VB[k]*Math.pow(b/BB[k],.8),tot=b=>K.reduce((a,k)=>a+pred(k,b[k]),0),sum=b=>K.reduce((a,k)=>a+b[k],0);
+$('#bs').innerHTML=K.map(k=>`<div class="sl"><div><span style="color:${CH[k].col}">${k}</span><span id="v_${sid(k)}"></span></div><input type="range" id="r_${sid(k)}" min="0" max="${BB[k]*2}" step="${Math.max(100,Math.round(BB[k]/50))}" value="${B[k]}" aria-label="${k} budget"></div>`).join('');
+K.forEach(k=>$('#r_'+sid(k)).oninput=e=>{B[k]=+e.target.value;bud()});
+function bud(){K.forEach(k=>$('#v_'+sid(k)).textContent='₹'+fmt(B[k]));const c=tot(B),c0=tot(BB),s=sum(B),cpc=c?s/c:0,cp0=c0?sum(BB)/c0:0;
+$('#br').innerHTML=c0?`<div><b>₹${fmt(s)}</b><span>total spend</span></div><div><b>${c.toFixed(0)}</b><span>predicted customers (${c>=c0?'+':''}${(c-c0).toFixed(0)})</span></div><div><b class="${cpc<=cp0?'up':'dn'}">₹${fmt(cpc)}</b><span>cost per customer (was ₹${fmt(cp0)})</span></div>`:'<span>Run the simulation to unlock predictions.</span>'}
+$('#brs').onclick=()=>{B={...BB};K.forEach(k=>$('#r_'+sid(k)).value=B[k]);bud()};
+function optimize(){const T=sum(BB),inc=T/200;let b={};K.forEach(k=>b[k]=BB[k]*.1);let left=T-sum(b);while(left>0){let best=null,bg=-1;K.forEach(k=>{if(b[k]+inc>BB[k]*2)return;const gn=pred(k,b[k]+inc)-pred(k,b[k]);if(gn>bg){bg=gn;best=k}});if(!best)break;b[best]+=inc;left-=inc}return b}
+$('#opt').onclick=()=>{if(!rate('Email'))return;B=optimize();K.forEach(k=>{B[k]=Math.round(B[k]);$('#r_'+sid(k)).value=B[k]});bud()};
+// copilot
+const hist=$('#ch');function say(t,u){const d=document.createElement('div');d.className='m '+(u?'u':'a');u?d.textContent=t:d.innerHTML=t;hist.appendChild(d);hist.scrollTop=1e9}
+function answer(q){q=q.toLowerCase();if(S.n<300)return'I need more data first. Let the simulation run a little longer.';
+const camps=Object.values(S.camp).filter(c=>c.v>=60);
+if(/pause|stop|worst|waste|poor|fail/.test(q)){const w=[...camps].sort((a,b)=>a.c-b.c||a.l/a.v-b.l/b.v)[0],bt=[...camps].sort((a,b)=>b.c/b.v-a.c/a.v)[0];
+return`<b>Pause “${w.name}” (${w.ch}).</b> It brought ${w.v} visitors but only ${w.l} leads (${(100*w.l/w.v).toFixed(1)}%) and ${w.c} customers, roughly ₹${fmt(w.v*CH[w.ch].cpv)} spent. Move that budget to “${bt.name}” (${bt.ch}), which converts ${(100*bt.c/bt.v).toFixed(1)}% of visitors to customers.`}
+if(/best|channel|quality|source/.test(q)){const r=K.map(k=>({k,a:S.ch[k].l?S.ch[k].sc/S.ch[k].l:0,c:S.ch[k].c,v:S.ch[k].v})).sort((a,b)=>b.a-a.a);return`<b>${r[0].k} gives the best leads</b>: average score ${Math.round(r[0].a)}, ${r[0].c} customers from ${r[0].v} visitors. Next are ${r[1].k} (${Math.round(r[1].a)}) and ${r[2].k} (${Math.round(r[2].a)}). Weakest: ${r[5].k} at ${Math.round(r[5].a)}.`}
+if(/hot|likely|top|customer|lead/.test(q)&&!/drop/.test(q)){const t=S.leads.filter(l=>l.st!=='customer').sort((a,b)=>b.s-a.s).slice(0,3);return'<b>Hottest open leads:</b><br>'+t.map(l=>`#${l.id} from ${l.ch}, score ${l.s}: ${l.w.slice(0,2).join(', ')}. Next: ${l.act}.`).join('<br>')}
+if(/drop|leak|funnel|lose/.test(q)){const f=funnel(),n=['','visitor to lead','lead to engaged','engaged to opportunity','opportunity to customer'];return`<b>Biggest leak after capture: ${n[f.worst]||'none yet'}</b> (${(100*f.wd).toFixed(0)}% lost). Overall, ${(100-100*f.v[1]/f.v[0]).toFixed(0)}% of visitors never become leads, so improve landing page and forms first. For engaged leads that stall, send a case study with a demo invite.`}
+if(/budget|realloc|spend|money|roi/.test(q)){const b=optimize(),c0=tot(BB),c1=tot(b),mv=K.map(k=>({k,d:b[k]-BB[k]})).sort((a,b)=>b.d-a.d);return`<b>Shift money to ${mv[0].k} (+₹${fmt(mv[0].d)}) from ${mv[5].k} (${fmt(mv[5].d)}).</b> Same total spend, predicted customers ${c0.toFixed(0)} → ${c1.toFixed(0)}. Press “Auto-optimize” to apply it.`}
+return'Try: which campaign to pause, best channel, hottest leads, where customers drop, or how to reallocate budget.'}
+function ask(t){if(!t.trim())return;say(t,1);setTimeout(()=>say(answer(t)),350)}
+$('#cp').innerHTML=['Which campaign should I pause?','Best channel?','Hottest leads?','Where do customers drop?','How should I reallocate budget?'].map(t=>`<button>${t}</button>`).join('');
+$('#cp').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};$('#qs').onclick=()=>{ask($('#qi').value);$('#qi').value=''};$('#qi').onkeydown=e=>{if(e.key==='Enter')$('#qs').click()};
+say('Hi, I’m your marketing copilot. Ask me what to pause, where leads drop off or how to spend smarter.');
+// loop
+function draw(){kpi();funnel();sankey();feed();bud()}
+function start(){reset();play=true;$('#pl').textContent='Pause'}
+$('#pl').onclick=()=>{play=!play;$('#pl').textContent=play?'Pause':'Play'};
+$('#rs').onclick=start;$('#inst').onclick=()=>{while(S.n<5000)visit();draw()};
+setInterval(()=>{if(play&&S.n<5000){for(let i=0;i<30&&S.n<5000;i++)visit()}},70);setInterval(draw,450);
+start();draw();
+</script></body></html>

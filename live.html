@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadPulse: backend-connected dashboard</title>
+<style>:root{--bg:#100d2e;--tx:#f1efff;--mut:#a39fd0;--ln:rgba(255,255,255,.16)}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{margin:0}h2{margin:28px 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln)}th{color:var(--mut);font-weight:600}
+button{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--tx);color:var(--bg);font-weight:700;cursor:pointer}
+.b{height:18px;background:linear-gradient(90deg,#8b6cff,#22d3ee);border-radius:4px}.k{display:flex;gap:28px;flex-wrap:wrap}.k b{font-size:26px;display:block}.k span{color:var(--mut)}
+.x{overflow-x:auto}a{color:#7fd8ff}.bad{color:#ff8aa5}.ok{color:#3ddc97}tr.c{cursor:pointer}</style></head><body><main>
+<h1>LeadPulse dashboard</h1><p style="color:var(--mut)">Reads live from the API. <button id="sim">Simulate 5,000 visitors</button> <a href="/">Landing page</a> · <a href="/reports/attribution">Attribution report</a></p>
+<div class="k" id="k"></div><h2>Funnel</h2><div id="fn"></div><h2>Channels</h2><div class="x" id="ch"></div><h2>Campaigns</h2><div class="x" id="cp"></div>
+<h2>Top leads (select one to see why)</h2><div class="x" id="ld"></div><pre id="why" style="white-space:pre-wrap;color:var(--mut)"></pre><h2>Follow-ups to send next</h2><div class="x" id="re"></div></main>
+<script>
+const J=u=>fetch(u).then(r=>r.json()),T=(h,rows)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.join('')+'</table>';
+async function load(){const[f,c,p,l,r]=await Promise.all(['/analytics/funnel','/analytics/channels','/analytics/campaigns','/leads?limit=8','/analytics/reengagement?limit=8'].map(J));
+k.innerHTML=[[f.visitors,'visitors'],[f.lead,'leads'],[f.customer,'customers'],[f.visitor_to_lead_pct+'%','visitor to lead'],[f.lead_to_customer_pct+'%','lead to customer']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+fn.innerHTML=f.steps.map(s=>`<div style="display:grid;grid-template-columns:200px 1fr 130px;gap:10px;margin:6px 0"><span>${s.from} → ${s.to}</span><div class="b" style="width:${Math.max(s.conversion_pct,1)}%"></div><span>${s.count} (-${s.dropoff_pct}%)</span></div>`).join('')+`<p>Biggest leak after capture: <b>${f.biggest_leak_after_capture}</b></p>`;
+ch.innerHTML=T(['Channel','Visitors','Leads','Visitor→Lead','Customers','Avg score','Cost/customer ₹'],c.map(x=>`<tr><td>${x.channel}</td><td>${x.visitors}</td><td>${x.leads}</td><td>${x.visitor_to_lead_pct}%</td><td>${x.customers}</td><td>${x.avg_score}</td><td>${x.cost_per_customer??'-'}</td></tr>`));
+cp.innerHTML=T(['Campaign','Channel','Visitors','Leads','Customers','Verdict','Basis'],p.map(x=>`<tr><td>${x.campaign}</td><td>${x.channel}</td><td>${x.visitors}</td><td>${x.leads}</td><td>${x.customers}</td><td class="${x.verdict.startsWith('Pause')?'bad':x.verdict=='Scale'?'ok':''}">${x.verdict}</td><td>${x.basis}</td></tr>`));
+ld.innerHTML=T(['Lead','Channel','Score','Grade','Stage','Next action'],l.map(x=>`<tr class="c" onclick="why(${x.id})"><td>#${x.id} ${x.name}</td><td>${x.channel}</td><td>${x.score}</td><td>${x.grade}</td><td>${x.stage}</td><td>${x.next_action}</td></tr>`));
+re.innerHTML=T(['Lead','Action','Basis'],r.map(x=>`<tr><td>#${x.lead_id} ${x.name}</td><td>${x.action}</td><td>${x.basis}</td></tr>`))}
+async function why(id){const d=await J('/leads/'+id);document.getElementById("why").textContent='Lead #'+id+' score '+d.lead.score+'\n'+d.lead.reasons.join('\n')}
+window.why=why;
+sim.onclick=async()=>{sim.disabled=true;sim.textContent='Simulating...';await fetch('/simulate',{method:'POST'});sim.disabled=false;sim.textContent='Simulate 5,000 visitors';load()};load();
+</script></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadPulse: get a tailored plan for your team</title>
+<style>:root{--bg:#100d2e;--tx:#f1efff;--mut:#a39fd0;--ln:rgba(255,255,255,.16)}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:radial-gradient(800px 500px at 90% -10%,#2a2070,transparent),var(--bg);color:var(--tx)}
+main{max-width:960px;margin:0 auto;padding:40px 18px;display:grid;grid-template-columns:1fr 1fr;gap:40px}@media(max-width:800px){main{grid-template-columns:1fr}}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}p{color:var(--mut)}
+form{display:grid;gap:10px;background:rgba(255,255,255,.07);border:1px solid var(--ln);border-radius:16px;padding:20px;backdrop-filter:blur(10px)}
+input,textarea,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:var(--tx)}
+button{background:var(--tx);color:var(--bg);font-weight:700;cursor:pointer}label{font-size:13px;color:var(--mut)}
+.err{color:#ff8aa5;font-size:13px}#out{grid-column:1/-1;border:1px solid var(--ln);border-radius:16px;padding:18px;display:none}
+li{margin:2px 0}a{color:#7fd8ff}</style></head><body><main>
+<div><h1>Tell us what you need. Get a plan that fits.</h1><p>Describe your team, your goal and your budget. We read it, rank how urgent it is and send you the right next step, usually within a day.</p>
+<p><a href="/live">Marketing dashboard</a> · <a href="/dashboard">Live simulation</a> · <a href="/docs">API docs</a></p></div>
+<form id="f"><label>Full name<input name="name" required minlength="2"></label><label>Work email<input name="email" type="email" required></label>
+<label>Phone (optional)<input name="phone" placeholder="+91 98765 43210"></label><label>Company<input name="company"></label>
+<label>What do you need?<textarea name="message" rows="4" placeholder="e.g. We run a hospital chain and need a CRM demo this week. Budget around ₹5 lakh."></textarea></label>
+<div class="err" id="e"></div><button>Request my plan</button></form>
+<div id="out" aria-live="polite"></div></main>
+<script>
+const E=document.getElementById('e'),f=document.getElementById('f'),out=document.getElementById('out');
+const q=new URLSearchParams(location.search),ch={google:'Google Ads',linkedin:'LinkedIn Ads',email:'Email',instagram:'Instagram',facebook:'Facebook Ads',organic:'Organic SEO'}[(q.get('utm_source')||'').toLowerCase()]||q.get('utm_source')||'Direct';
+let vid=null;fetch('/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:ch,campaign:q.get('utm_campaign')||'',pages:3})}).then(r=>r.json()).then(d=>vid=d.visitor_id).catch(()=>{});
+f.onsubmit=async e=>{e.preventDefault();E.textContent='';const b=Object.fromEntries(new FormData(f));Object.assign(b,{channel:ch,campaign:q.get('utm_campaign')||'',visitor_id:vid});
+const r=await fetch('/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),d=await r.json();
+if(!r.ok){const m=d.detail;E.textContent=typeof m==='string'?m:Array.isArray(m)?m.map(x=>x.loc.slice(-1)+': '+x.msg).join('; '):m.message;return}
+const l=d.lead;out.style.display='block';out.innerHTML=`<h2>Thanks, ${l.name.split(' ')[0]}! We’ve got your request.</h2><p>Check your inbox: “${d.emails[0].subject}”.</p>
+<details open><summary><b>What our AI saw (demo view)</b>: ${l.grade} lead, score ${l.score}/100</summary><ul>${l.reasons.map(x=>'<li>'+x+'</li>').join('')}</ul>
+<p>Detected: ${d.classification.evidence.join('; ')}.<br>Next action: ${l.next_action}. CRM record ${d.crm.crm_id} assigned to ${d.crm.owner}.</p></details>`;f.reset()};
+</script></body></html>
